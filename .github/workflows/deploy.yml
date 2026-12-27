@@ -1,0 +1,36 @@
+name: Build & Deploy to Cloudflare
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build Web
+        run: flutter build web --release
+
+      - name: Copy SEO files
+        run: |
+          cp web/robots.txt build/web/ 2>/dev/null || true
+          cp web/sitemap.xml build/web/ 2>/dev/null || true
+          cp web/google*.html build/web/ 2>/dev/null || true
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: wael-mathacademy
+          directory: build/web

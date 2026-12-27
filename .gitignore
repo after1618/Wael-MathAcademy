@@ -1,0 +1,10 @@
+﻿venv/
+.venv/
+.dart_tool/
+build/
+.aider*
+all_code.txt
+video_code.txt
+.env
+__pycache__/
+*.pyc

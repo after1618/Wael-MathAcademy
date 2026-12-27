@@ -1,0 +1,21 @@
+INFO:     Started server process [29828]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8012 (Press CTRL+C to quit)
+ENV PATH = d:\wael mcp\.env
+FILE EXISTS = True
+ENV LOADED = True
+SUPABASE_URL = https://mhystvgetxndvbnkuczz.supabase.co
+CONFIG SUPABASE_URL = https://mhystvgetxndvbnkuczz.supabase.co
+CONFIG SUPABASE_KEY EXISTS = True
+R2 PUBLIC URL = https://pub-0e37001a7df44bcf9b67634b21572912.r2.dev
+R2 PATH = courses/bc85e9eb-919e-474c-8840-a4ebc277b6c5/b8280ead1cee44e083447c36ce3f9620.mp4
+R2 PUBLIC URL = https://pub-0e37001a7df44bcf9b67634b21572912.r2.dev
+R2 PATH = courses/bc85e9eb-919e-474c-8840-a4ebc277b6c5/030586a1fedc4b4480ef16366b09f93b.mp4
+R2 PUBLIC URL = https://pub-0e37001a7df44bcf9b67634b21572912.r2.dev
+R2 PATH = courses/bc85e9eb-919e-474c-8840-a4ebc277b6c5/d9931d8c42db42dc96f4ce1ec889dd4a.mp4
+R2 PUBLIC URL = https://pub-0e37001a7df44bcf9b67634b21572912.r2.dev
+R2 PATH = courses/bc85e9eb-919e-474c-8840-a4ebc277b6c5/f08fc70f1d5348a7b5e20e749f5f1665.mp4
+R2 PUBLIC URL = https://pub-0e37001a7df44bcf9b67634b21572912.r2.dev
+R2 PATH = courses/bc85e9eb-919e-474c-8840-a4ebc277b6c5/ef2e805278924a769c8ffd92672a88b2.mp4
+INFO:     127.0.0.1:53377 - "GET /admin/courses/bc85e9eb-919e-474c-8840-a4ebc277b6c5/lessons HTTP/1.1" 200 OK
