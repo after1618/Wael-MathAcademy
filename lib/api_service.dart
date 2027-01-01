@@ -6,25 +6,23 @@ import 'package:http/http.dart' as http;
 import 'package:wael_mcp/session_manager.dart';
 
 class ApiService {
-  // ✅ Auto-detects the API URL based on the current domain.
-  // On web (Vercel/production): uses the same domain as the frontend.
-  // On local web dev (localhost): points to local FastAPI server on port 8000.
-  // On mobile: falls back to the production URL.
-  static String get baseUrl {
+// On web (production): API is served by the Cloudflare Pages Function
+  // at /api on the app's own hostname. On local web dev: FastAPI on :8000.
+  // On mobile: absolute URL through the same Pages Function.
+static String get baseUrl {
     if (kIsWeb) {
       final uri = Uri.base;
       if (uri.host == 'localhost' || uri.host == '127.0.0.1') {
         // Local dev: Flutter web = :8080, FastAPI = :8000
         return 'http://${uri.host}:8000';
       }
-      // Production (Vercel / custom domain): API is on the same domain
-      final port = (uri.port == 80 || uri.port == 443 || uri.port == 0)
-          ? ''
-          : ':${uri.port}';
-return 'https://wael-math-api-proxy.after1618.workers.dev';
+      // Web production: the API is served by the Cloudflare Pages Function
+      // at /api on the app's own hostname (same origin, no CORS, no VPN).
+      return '/api';
     }
-    // Mobile fallback — update this if you have a dedicated mobile API URL
-    return 'https://wael-math-api-proxy.after1618.workers.dev';
+    // Mobile: absolute URL through the same Pages Function.
+    // A relative path is not valid on Android/iOS.
+    return 'https://wael-mathacademy.pages.dev/api';
   }
 
   static const Duration _timeout = Duration(seconds: 15);
