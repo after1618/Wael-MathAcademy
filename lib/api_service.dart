@@ -21,10 +21,10 @@ class ApiService {
       final port = (uri.port == 80 || uri.port == 443 || uri.port == 0)
           ? ''
           : ':${uri.port}';
-return 'https://wael-mathacademy.onrender.com';
+return 'https://wael-math-api-proxy.after1618.workers.dev';
     }
     // Mobile fallback — update this if you have a dedicated mobile API URL
-    return 'https://wael-mathacademy.onrender.com';
+    return 'https://wael-math-api-proxy.after1618.workers.dev';
   }
 
   static const Duration _timeout = Duration(seconds: 15);
