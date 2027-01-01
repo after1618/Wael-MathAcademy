@@ -1,6 +1,4 @@
-/*
-  Cache-Control: public, max-age=3600
-
+# Entry points: always revalidate (no cached stale bundle)
 /index.html
   Cache-Control: no-cache
 
@@ -13,11 +11,9 @@
 /flutter_service_worker.js
   Cache-Control: no-cache
 
+# Content-hashed assets: cache forever
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/*.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.wasm
+/canvaskit/*
   Cache-Control: public, max-age=31536000, immutable
